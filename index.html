@@ -1604,7 +1604,13 @@
         <div class="floating-shape shape-triangle"></div>
         <div class="floating-shape shape-hexagon"></div>
         <div class="floating-shape shape-star"></div>
+        <div class="floating-shape shape-circle-2"></div>
+        <div class="floating-shape shape-circle-3"></div>
+        <div class="floating-shape shape-square-2"></div>
     </div>
+
+    <!-- Floating Circles Background -->
+    <div class="floating-circles-bg"></div>
 
     <!-- Hero Content Container -->
     <div class="flex-1 flex items-center justify-center relative z-10">
@@ -1715,6 +1721,8 @@
             opacity: 0.7;
             animation: bubble-rise linear infinite;
             backdrop-filter: blur(2px);
+            will-change: transform, opacity;
+            transform: translateZ(0);
         }
 
         .bubble-yellow {
@@ -1771,7 +1779,8 @@
         .floating-shape {
             position: absolute;
             opacity: 0.3;
-            /* animation: shape-float 15s ease-in-out infinite; DISABLED FOR PERFORMANCE */
+            animation: shape-float 15s ease-in-out infinite;
+            transition: transform 0.1s ease-out;
         }
 
         .shape-circle {
@@ -1781,7 +1790,7 @@
             border-radius: 50%;
             top: 20%;
             left: 10%;
-            /* animation: shape-float 12s ease-in-out infinite, shape-rotate 20s linear infinite; DISABLED FOR PERFORMANCE */
+            animation: shape-float 12s ease-in-out infinite, shape-rotate 20s linear infinite;
             box-shadow: 0 0 30px rgba(240, 231, 72, 0.5);
         }
 
@@ -1791,7 +1800,7 @@
             border: 3px solid #383cb8;
             top: 60%;
             right: 15%;
-            /* animation: shape-float 14s ease-in-out infinite 1s, shape-rotate-reverse 18s linear infinite; DISABLED FOR PERFORMANCE */
+            animation: shape-float 14s ease-in-out infinite 1s, shape-rotate-reverse 18s linear infinite;
             box-shadow: 0 0 30px rgba(56, 60, 184, 0.5);
         }
 
@@ -1803,7 +1812,7 @@
             border-bottom: 70px solid #7e82e0;
             top: 40%;
             left: 80%;
-            /* animation: shape-float 16s ease-in-out infinite 2s, shape-rotate 25s linear infinite; DISABLED FOR PERFORMANCE */
+            animation: shape-float 16s ease-in-out infinite 2s, shape-rotate 25s linear infinite;
             filter: drop-shadow(0 0 20px rgba(126, 130, 224, 0.5));
         }
 
@@ -1816,7 +1825,7 @@
             position: relative;
             top: 70%;
             left: 25%;
-            /* animation: shape-float 13s ease-in-out infinite 3s, shape-rotate-reverse 22s linear infinite; DISABLED FOR PERFORMANCE */
+            animation: shape-float 13s ease-in-out infinite 3s, shape-rotate-reverse 22s linear infinite;
         }
 
         .shape-hexagon::before,
@@ -1848,8 +1857,41 @@
             position: relative;
             top: 15%;
             right: 20%;
-            /* animation: shape-float 17s ease-in-out infinite 4s, shape-pulse 3s ease-in-out infinite; DISABLED FOR PERFORMANCE */
+            animation: shape-float 17s ease-in-out infinite 4s, shape-pulse 3s ease-in-out infinite;
             filter: drop-shadow(0 0 25px rgba(91, 95, 212, 0.6));
+        }
+
+        /* Additional Circle Shapes */
+        .shape-circle-2 {
+            width: 100px;
+            height: 100px;
+            border: 4px solid #7e82e0;
+            border-radius: 50%;
+            top: 35%;
+            right: 8%;
+            animation: shape-float 18s ease-in-out infinite 1.5s, shape-rotate 15s linear infinite;
+            box-shadow: 0 0 40px rgba(126, 130, 224, 0.6);
+        }
+
+        .shape-circle-3 {
+            width: 65px;
+            height: 65px;
+            border: 3px solid #ece89e;
+            border-radius: 50%;
+            top: 80%;
+            left: 60%;
+            animation: shape-float 14s ease-in-out infinite 2.5s, shape-rotate-reverse 12s linear infinite;
+            box-shadow: 0 0 35px rgba(236, 232, 158, 0.5);
+        }
+
+        .shape-square-2 {
+            width: 75px;
+            height: 75px;
+            border: 3px solid #5b5fd4;
+            top: 25%;
+            left: 45%;
+            animation: shape-float 16s ease-in-out infinite 3.5s, shape-rotate 20s linear infinite;
+            box-shadow: 0 0 30px rgba(91, 95, 212, 0.5);
         }
 
         @keyframes shape-float {
@@ -1893,6 +1935,22 @@
             50% {
                 opacity: 0.6;
                 transform: scale(1.2);
+            }
+        }
+
+        /* Pulsing Circles Animation */
+        @keyframes pulse-circle {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.4;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.4;
             }
         }
     </style>
@@ -2005,25 +2063,171 @@
                 }
             </style>
 
-            <!-- Subtitle with Slide-in Animation -->
+            <!-- Subtitle with Advanced Word-by-Word Animation -->
             <p class="text-2xl md:text-3xl text-white mb-12 max-w-4xl mx-auto font-light" id="animated-subtitle">
-                Your digital presence, built with precision and passion
+                <span class="subtitle-word word-1">Your</span>
+                <span class="subtitle-word word-2">digital</span>
+                <span class="subtitle-word word-3">presence,</span>
+                <span class="subtitle-word word-4">built</span>
+                <span class="subtitle-word word-5">with</span>
+                <span class="subtitle-word word-highlight word-6">precision</span>
+                <span class="subtitle-word word-7">and</span>
+                <span class="subtitle-word word-highlight word-8">passion</span>
             </p>
 
             <style>
                 #animated-subtitle {
-                    opacity: 0;
-                    animation: slide-in-subtitle 1s ease-out 1.2s forwards;
+                    perspective: 1000px;
                 }
 
-                @keyframes slide-in-subtitle {
-                    from {
+                .subtitle-word {
+                    display: inline-block;
+                    opacity: 0;
+                    margin: 0 6px;
+                    animation: word-pop-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+                               word-float 4s ease-in-out infinite;
+                    text-shadow: 0 2px 20px rgba(255, 255, 255, 0.3);
+                }
+
+                /* Stagger animation delays for each word - both initial and continuous */
+                .word-1 {
+                    animation-delay: 1.2s, 1.2s;
+                }
+                .word-2 {
+                    animation-delay: 1.35s, 1.5s;
+                }
+                .word-3 {
+                    animation-delay: 1.5s, 1.8s;
+                }
+                .word-4 {
+                    animation-delay: 1.65s, 2.1s;
+                }
+                .word-5 {
+                    animation-delay: 1.8s, 2.4s;
+                }
+                .word-6 {
+                    animation-delay: 1.95s, 2.7s;
+                }
+                .word-7 {
+                    animation-delay: 2.1s, 3.0s;
+                }
+                .word-8 {
+                    animation-delay: 2.25s, 3.3s;
+                }
+
+                /* Highlight words with gradient and glow */
+                .word-highlight {
+                    background: linear-gradient(135deg, #f0e748 0%, #ece89e 50%, #f0e748 100%);
+                    background-size: 200% 200%;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    animation: word-pop-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+                               word-float-highlight 3.5s ease-in-out infinite,
+                               gradient-shimmer 3s ease infinite,
+                               glow-pulse 2s ease-in-out infinite;
+                    font-weight: 700;
+                    filter: drop-shadow(0 0 20px rgba(240, 231, 72, 0.6));
+                }
+
+                /* Initial pop-in animation */
+                @keyframes word-pop-in {
+                    0% {
                         opacity: 0;
-                        transform: translateX(-50px);
+                        transform: translateY(50px) rotateX(-90deg) scale(0.5);
+                        filter: blur(10px);
                     }
-                    to {
+                    60% {
+                        transform: translateY(-5px) rotateX(5deg) scale(1.1);
+                    }
+                    100% {
                         opacity: 1;
-                        transform: translateX(0);
+                        transform: translateY(0) rotateX(0deg) scale(1);
+                        filter: blur(0px);
+                    }
+                }
+
+                /* Continuous floating animation for regular words */
+                @keyframes word-float {
+                    0%, 100% {
+                        transform: translateY(0px) rotateZ(0deg);
+                    }
+                    25% {
+                        transform: translateY(-8px) rotateZ(1deg);
+                    }
+                    50% {
+                        transform: translateY(-4px) rotateZ(-1deg);
+                    }
+                    75% {
+                        transform: translateY(-10px) rotateZ(0.5deg);
+                    }
+                }
+
+                /* Enhanced floating for highlighted words */
+                @keyframes word-float-highlight {
+                    0%, 100% {
+                        transform: translateY(0px) scale(1) rotateZ(0deg);
+                    }
+                    25% {
+                        transform: translateY(-12px) scale(1.05) rotateZ(2deg);
+                    }
+                    50% {
+                        transform: translateY(-6px) scale(1.02) rotateZ(-2deg);
+                    }
+                    75% {
+                        transform: translateY(-15px) scale(1.08) rotateZ(1deg);
+                    }
+                }
+
+                /* Gradient shimmer animation */
+                @keyframes gradient-shimmer {
+                    0%, 100% {
+                        background-position: 0% 50%;
+                    }
+                    50% {
+                        background-position: 100% 50%;
+                    }
+                }
+
+                /* Pulsing glow effect */
+                @keyframes glow-pulse {
+                    0%, 100% {
+                        filter: drop-shadow(0 0 20px rgba(240, 231, 72, 0.6));
+                    }
+                    50% {
+                        filter: drop-shadow(0 0 35px rgba(240, 231, 72, 0.9))
+                                drop-shadow(0 0 50px rgba(240, 231, 72, 0.5));
+                    }
+                }
+
+                /* Hover effect on words */
+                .subtitle-word:hover {
+                    animation-play-state: paused;
+                    transform: translateY(-8px) scale(1.1) !important;
+                    transition: transform 0.3s ease;
+                    cursor: default;
+                }
+
+                .word-highlight:hover {
+                    filter: drop-shadow(0 0 40px rgba(240, 231, 72, 1))
+                            drop-shadow(0 0 60px rgba(240, 231, 72, 0.7)) !important;
+                }
+
+                /* Mobile optimization */
+                @media (max-width: 768px) {
+                    .subtitle-word {
+                        margin: 0 3px;
+                    }
+
+                    /* Reduce motion on mobile for performance */
+                    @keyframes word-float {
+                        0%, 100% { transform: translateY(0px); }
+                        50% { transform: translateY(-5px); }
+                    }
+
+                    @keyframes word-float-highlight {
+                        0%, 100% { transform: translateY(0px) scale(1); }
+                        50% { transform: translateY(-8px) scale(1.03); }
                     }
                 }
             </style>
@@ -2312,13 +2516,19 @@
         }
     })();
 
-    // ===== FLOATING BUBBLES ANIMATION =====
+    // ===== FLOATING BUBBLES ANIMATION WITH SCROLL MOTION =====
     (function() {
         const bubblesContainer = document.querySelector('.bubbles-container');
         if (!bubblesContainer) return;
 
         const colors = ['bubble-yellow', 'bubble-blue', 'bubble-gradient'];
-        const bubbleCount = 5; // Reduced from 30 to 5 for maximum performance
+        const bubbleCount = 12; // Increased from 5 to 12 for more visual interest
+        let scrollY = 0;
+
+        // Track scroll position for parallax effect
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        }, { passive: true });
 
         function createBubble() {
             const bubble = document.createElement('div');
@@ -2347,8 +2557,22 @@
 
             bubblesContainer.appendChild(bubble);
 
+            // Add scroll-based parallax motion
+            const parallaxSpeed = Math.random() * 0.3 + 0.1;
+            let animationFrame;
+
+            function updateBubblePosition() {
+                if (bubble.parentElement) {
+                    const scrollOffset = scrollY * parallaxSpeed;
+                    bubble.style.transform = `translateY(${scrollOffset}px)`;
+                    animationFrame = requestAnimationFrame(updateBubblePosition);
+                }
+            }
+            updateBubblePosition();
+
             // Remove bubble after animation completes
             setTimeout(() => {
+                cancelAnimationFrame(animationFrame);
                 bubble.remove();
                 createBubble(); // Create a new one
             }, (duration + delay) * 1000);
@@ -2356,7 +2580,7 @@
 
         // Create initial bubbles
         for (let i = 0; i < bubbleCount; i++) {
-            setTimeout(() => createBubble(), i * 200);
+            setTimeout(() => createBubble(), i * 150);
         }
     })();
 
@@ -2365,6 +2589,64 @@
         window.addEventListener('load', function() {
             window.scrollTo(0, 0);
         });
+    })();
+
+    // ===== ADDITIONAL FLOATING CIRCLES WITH SCROLL MOTION =====
+    (function() {
+        const heroSection = document.getElementById('hero-section');
+        if (!heroSection) return;
+
+        const circleCount = 8; // Add 8 more floating circles
+        const colors = [
+            { color: '#f0e748', shadow: 'rgba(240, 231, 72, 0.6)' },
+            { color: '#383cb8', shadow: 'rgba(56, 60, 184, 0.6)' },
+            { color: '#7e82e0', shadow: 'rgba(126, 130, 224, 0.6)' },
+            { color: '#ece89e', shadow: 'rgba(236, 232, 158, 0.5)' },
+            { color: '#5b5fd4', shadow: 'rgba(91, 95, 212, 0.6)' }
+        ];
+
+        let scrollY = 0;
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        }, { passive: true });
+
+        for (let i = 0; i < circleCount; i++) {
+            const circle = document.createElement('div');
+            const colorData = colors[i % colors.length];
+            const size = Math.random() * 60 + 40; // 40-100px
+
+            circle.style.position = 'absolute';
+            circle.style.width = `${size}px`;
+            circle.style.height = `${size}px`;
+            circle.style.borderRadius = '50%';
+            circle.style.border = `3px solid ${colorData.color}`;
+            circle.style.boxShadow = `0 0 30px ${colorData.shadow}`;
+            circle.style.opacity = '0.25';
+            circle.style.pointerEvents = 'none';
+            circle.style.zIndex = '5';
+
+            // Random position
+            circle.style.top = `${Math.random() * 80 + 10}%`;
+            circle.style.left = `${Math.random() * 90 + 5}%`;
+
+            // Animation
+            const duration = Math.random() * 10 + 15; // 15-25s
+            const delay = Math.random() * 5;
+            circle.style.animation = `shape-float ${duration}s ease-in-out ${delay}s infinite, shape-rotate ${duration * 1.5}s linear infinite`;
+
+            heroSection.appendChild(circle);
+
+            // Add scroll-based parallax
+            const parallaxSpeed = Math.random() * 0.2 + 0.1;
+            let animationFrame;
+
+            function updateCirclePosition() {
+                const scrollOffset = scrollY * parallaxSpeed;
+                circle.style.transform = `translateY(${scrollOffset}px)`;
+                animationFrame = requestAnimationFrame(updateCirclePosition);
+            }
+            updateCirclePosition();
+        }
     })();
 
     // ===== Color Sync Effect for Skill Cards =====
@@ -2684,9 +2966,12 @@
         });
     });
 
-    // ===== Scroll-based Animations (OPTIMIZED WITH THROTTLE) =====
+    // ===== Scroll-based Animations with Shape Parallax (OPTIMIZED WITH THROTTLE) =====
     let lastScrollY = window.scrollY;
     let ticking = false;
+
+    // Get all floating shapes for parallax effect
+    const floatingShapes = document.querySelectorAll('.floating-shape');
 
     window.addEventListener('scroll', () => {
         if (!ticking) {
@@ -2695,11 +2980,12 @@
                 const scrollDirection = scrollY > lastScrollY ? 'down' : 'up';
                 lastScrollY = scrollY;
 
-                // Parallax background on scroll (DISABLED FOR PERFORMANCE)
-                // const heroGradient = document.querySelector('.hero-gradient');
-                // if (heroGradient) {
-                //     heroGradient.style.transform = `translateY(${scrollY * 0.5}px)`;
-                // }
+                // Apply parallax effect to floating shapes
+                floatingShapes.forEach((shape, index) => {
+                    const speed = (index % 3 + 1) * 0.15; // Different speeds for variety
+                    const yOffset = scrollY * speed;
+                    shape.style.transform = `translateY(${yOffset}px)`;
+                });
 
                 ticking = false;
             });
@@ -2787,6 +3073,9 @@
     function startHeroAnimations() {
         // Create particles
         createParticles();
+
+        // Create bubbles
+        createBubbles();
 
         // Animate counters when hero card is visible
         const heroCard = document.querySelector('.hero-card');
